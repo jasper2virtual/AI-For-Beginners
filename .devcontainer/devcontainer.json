@@ -1,12 +1,17 @@
 {
   "name": "Miniconda (Python 3)",
   "image": "mcr.microsoft.com/devcontainers/miniconda",
-  "hostRequirements": { 
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "hostRequirements": {
     "cpus": 2
   },
   "customizations": {
     "vscode": {
-      "settings": { 
+      "settings": {
         "python.defaultInterpreterPath": "/opt/conda/bin/python",
         "python.linting.enabled": true,
         "python.linting.pylintEnabled": true,
@@ -26,7 +31,10 @@
       ]
     }
   },
-  "forwardPorts": [],
-  "postCreateCommand": "conda update conda -y && conda env create -f environment.yml",
+  "forwardPorts": [
+    3000
+  ],
+  "postCreateCommand": "conda update conda -y && conda env create -f environment.yml && npm install -g docsify-cli",
+  "postStartCommand": "docsify serve",
   "remoteUser": "vscode"
 }
